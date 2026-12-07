@@ -1,5 +1,149 @@
-<!DOCTYPE html><html lang="hu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Bevásárlás | MitFőzzek?</title><link rel="stylesheet" href="style.css"></head><body>
-<div class="topbar"><div class="container"><span>🍳 MitFőzzek? — a saját konyhád digitális segítője</span><span>Egyszerű • gyors • finom</span></div></div>
-<header><div class="container navbar"><a class="logo" href="index.html"><span class="logo-mark">🍳</span>MitFőzzek?</a><nav class="nav"><a href="index.html">Főoldal</a><a href="recipes.html">Receptek</a><a href="inventory.html">Készlet</a><a href="shopping.html">Bevásárlás</a></nav><div class="nav-actions"><button class="icon-btn" id="themeBtn" title="Téma">☼</button><a class="btn btn-primary" href="login.html">Belépés</a><button class="menu-btn">☰</button></div></div></header>
-<main><div class="container page-hero"><span class="eyebrow">🛒 Bevásárlás</span><h1>Bevásárlólista</h1><p class="muted"><strong id="shopCount">0</strong> elintézetlen tétel</p><div class="shopping-layout"><div class="panel"><div style="display:flex;gap:10px;margin-bottom:18px"><input id="shopInput" style="flex:1;padding:13px;border:1px solid var(--border);border-radius:13px" placeholder="Mit vegyünk?"><button class="btn btn-primary" onclick="addShop()">Hozzáadás</button></div><div id="shoppingList" class="shopping-list"></div></div><aside class="panel"><h3>⚡ Gyors műveletek</h3><button class="btn btn-primary" style="width:100%;margin:6px 0" onclick="generateShop()">✨ Hiányzók automatikusan</button><button class="btn btn-secondary" style="width:100%;margin:6px 0" onclick="clearShop()">🗑 Lista törlése</button><hr style="border:0;border-top:1px solid var(--border);margin:20px 0"><p class="muted">Tipp: a recept részleteinél közvetlenül is hozzáadhatod a hiányzó hozzávalókat.</p></aside></div></div></main><div class="toast"></div><footer><div class="container footer-grid"><div><div class="logo">🍳 MitFőzzek?</div><p class="muted">Találd ki, mit főzz ma — a saját készleted alapján.</p></div><div><strong>Oldalak</strong><div class="footer-links"><a href="recipes.html">Receptek</a><a href="inventory.html">Készlet</a><a href="shopping.html">Bevásárlólista</a></div></div><div><strong>Fiók</strong><div class="footer-links"><a href="login.html">Bejelentkezés</a><a href="register.html">Regisztráció</a></div></div></div><div class="container footer-bottom">© 2026 MitFőzzek? • Demo frontend</div></footer>
-<script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="hu">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   Bev&aacute;s&aacute;rl&aacute;s | MitF&odblac;zzek?
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <div class="topbar">
+   <div class="container">
+    <span>
+     🍳 MitF&odblac;zzek? &mdash; a saj&aacute;t konyh&aacute;d digit&aacute;lis seg&iacute;t&odblac;je
+    </span>
+    <span>
+     Egyszer&udblac; &bull; gyors &bull; finom
+    </span>
+   </div>
+  </div>
+  <header>
+   <div class="container navbar">
+    <a class="logo" href="index.html">
+     <span class="logo-mark">
+      🍳
+     </span>
+     MitF&odblac;zzek?
+    </a>
+    <nav class="nav">
+     <a href="index.html">
+      F&odblac;oldal
+     </a>
+     <a href="recipes.html">
+      Receptek
+     </a>
+     <a href="inventory.html">
+      K&eacute;szlet
+     </a>
+     <a href="shopping.html">
+      Bev&aacute;s&aacute;rl&aacute;s
+     </a>
+    </nav>
+    <div class="nav-actions">
+     <button class="icon-btn" id="themeBtn" title="T&eacute;ma">
+      ☼
+     </button>
+     <a class="btn btn-primary" href="login.html">
+      Bel&eacute;p&eacute;s
+     </a>
+     <button class="menu-btn">
+      ☰
+     </button>
+    </div>
+   </div>
+  </header>
+  <main>
+   <div class="container page-hero">
+    <span class="eyebrow">
+     🛒 Bev&aacute;s&aacute;rl&aacute;s
+    </span>
+    <h1>
+     Bev&aacute;s&aacute;rl&oacute;lista
+    </h1>
+    <p class="muted">
+     <strong id="shopCount">
+      0
+     </strong>
+     elint&eacute;zetlen t&eacute;tel
+    </p>
+    <div class="shopping-layout">
+     <div class="panel">
+      <div style="display:flex;gap:10px;margin-bottom:18px">
+       <input id="shopInput" placeholder="Mit vegy&uuml;nk?" style="flex:1;padding:13px;border:1px solid var(--border);border-radius:13px"/>
+       <button class="btn btn-primary" onclick="addShop()">
+        Hozz&aacute;ad&aacute;s
+       </button>
+      </div>
+      <div class="shopping-list" id="shoppingList">
+      </div>
+     </div>
+     <aside class="panel">
+      <h3>
+       ⚡ Gyors m&udblac;veletek
+      </h3>
+      <button class="btn btn-primary" onclick="generateShop()" style="width:100%;margin:6px 0">
+       ✨ Hi&aacute;nyz&oacute;k automatikusan
+      </button>
+      <button class="btn btn-secondary" onclick="clearShop()" style="width:100%;margin:6px 0">
+       🗑 Lista t&ouml;rl&eacute;se
+      </button>
+      <hr style="border:0;border-top:1px solid var(--border);margin:20px 0"/>
+      <p class="muted">
+       Tipp: a recept r&eacute;szletein&eacute;l k&ouml;zvetlen&uuml;l is hozz&aacute;adhatod a hi&aacute;nyz&oacute; hozz&aacute;val&oacute;kat.
+      </p>
+     </aside>
+    </div>
+   </div>
+  </main>
+  <div class="toast">
+  </div>
+  <footer>
+   <div class="container footer-grid">
+    <div>
+     <div class="logo">
+      🍳 MitF&odblac;zzek?
+     </div>
+     <p class="muted">
+      Tal&aacute;ld ki, mit f&odblac;zz ma &mdash; a saj&aacute;t k&eacute;szleted alapj&aacute;n.
+     </p>
+    </div>
+    <div>
+     <strong>
+      Oldalak
+     </strong>
+     <div class="footer-links">
+      <a href="recipes.html">
+       Receptek
+      </a>
+      <a href="inventory.html">
+       K&eacute;szlet
+      </a>
+      <a href="shopping.html">
+       Bev&aacute;s&aacute;rl&oacute;lista
+      </a>
+     </div>
+    </div>
+    <div>
+     <strong>
+      Fi&oacute;k
+     </strong>
+     <div class="footer-links">
+      <a href="login.html">
+       Bejelentkez&eacute;s
+      </a>
+      <a href="register.html">
+       Regisztr&aacute;ci&oacute;
+      </a>
+     </div>
+    </div>
+   </div>
+   <div class="container footer-bottom">
+    &copy; 2026 MitF&odblac;zzek? &bull; Demo frontend
+   </div>
+  </footer>
+  <script src="app.js">
+  </script>
+ </body>
+</html>
