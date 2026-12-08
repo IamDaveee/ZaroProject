@@ -13,6 +13,20 @@
     --shadow:0 14px 40px rgba(73,42,25,.10);
     --radius:22px;
 }
+.dark {
+    --bg: #17191d;
+    --surface: #22252b;
+    --surface2: #2c3038;
+    --text: #f3f0ec;
+    --muted: #a7aab2;
+    --primary: #f08045;
+    --primary2: #ff9a61;
+    --green: #70bd86;
+    --red: #f07878;
+    --yellow: #f0bd58;
+    --border: #3a3f49;
+    --shadow: 0 16px 42px rgba(0, 0, 0, .28);
+}
 * {
     box-sizing:border-box
 }
@@ -651,5 +665,402 @@ footer {
     }
 .footer-grid {
         grid-template-columns:1fr
+    }
+}
+
+
+/* =========================================================
+   TELJES SÖTÉT TÉMA
+   A JavaScript a body elemre kapcsolja a .dark osztályt.
+   ========================================================= */
+
+body.dark {
+    color-scheme: dark;
+    background: var(--bg);
+    color: var(--text);
+    --shadow: 0 16px 42px rgba(0, 0, 0, .28);
+}
+
+/* Alapok és szövegek */
+body.dark,
+body.dark main {
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark h4,
+body.dark strong,
+body.dark label {
+    color: var(--text);
+}
+
+body.dark p,
+body.dark .muted,
+body.dark .recipe-meta,
+body.dark .form-note {
+    color: var(--muted);
+}
+
+body.dark a {
+    color: inherit;
+}
+
+body.dark a:hover {
+    color: var(--primary2);
+}
+
+/* Felső sáv és navigáció */
+body.dark .topbar {
+    background: #111317;
+    color: #d7d9de;
+    border-bottom: 1px solid #30343c;
+}
+
+body.dark header {
+    background: rgba(29, 32, 38, .92);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .14);
+}
+
+body.dark .nav a {
+    color: #c4c7ce;
+}
+
+body.dark .nav a:hover,
+body.dark .nav a.active {
+    background: rgba(240, 128, 69, .14);
+    color: #ffab7c;
+}
+
+body.dark .icon-btn,
+body.dark .menu-btn {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+body.dark .icon-btn:hover,
+body.dark .menu-btn:hover {
+    background: var(--surface2);
+    border-color: #596170;
+}
+
+body.dark .nav.open {
+    background: #22252b;
+    border-bottom-color: var(--border);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, .3);
+}
+
+body.dark .nav.open a {
+    color: var(--text);
+}
+
+/* Hero és kiemelt blokkok */
+body.dark .hero {
+    background:
+        radial-gradient(circle at 85% 15%, rgba(240, 128, 69, .16) 0, transparent 34%),
+        linear-gradient(135deg, #1d2026 0%, #252831 100%);
+}
+
+body.dark .eyebrow {
+    background: rgba(240, 128, 69, .15);
+    color: #ffad80;
+    border: 1px solid rgba(240, 128, 69, .18);
+}
+
+body.dark .hero-card {
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: var(--shadow);
+}
+
+body.dark .food-photo {
+    background: linear-gradient(135deg, #8e482b, #bd7545);
+}
+
+body.dark .tag {
+    background: rgba(240, 128, 69, .14);
+    color: #ffad80;
+}
+
+/* Szekciók és kártyák */
+body.dark .section,
+body.dark .section[style],
+body.dark main section[style] {
+    background-color: var(--bg) !important;
+}
+
+body.dark .feature,
+body.dark .recipe-card,
+body.dark .category,
+body.dark .panel,
+body.dark .stat,
+body.dark .form-card,
+body.dark .detail-stat {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, .16);
+}
+
+body.dark .feature:hover,
+body.dark .category:hover {
+    border-color: #555d6b;
+}
+
+body.dark .feature-icon {
+    color: var(--primary2);
+}
+
+body.dark .category-img {
+    background: var(--surface2);
+}
+
+body.dark .recipe-img {
+    background: linear-gradient(135deg, #383039, #49352f);
+}
+
+body.dark .recipe-card:hover {
+    box-shadow: var(--shadow);
+}
+
+/* Gombok */
+body.dark .btn-secondary {
+    background: #30343c;
+    color: #f0eee9;
+    border: 1px solid #484e59;
+}
+
+body.dark .btn-secondary:hover {
+    background: #3a404a;
+    border-color: #626b79;
+    color: #ffffff;
+}
+
+body.dark .btn-primary {
+    background: var(--primary);
+    color: #17191d;
+    box-shadow: 0 8px 20px rgba(240, 128, 69, .18);
+}
+
+body.dark .btn-primary:hover {
+    background: #ff9a61;
+    color: #17191d;
+}
+
+/* Keresőmezők, inputok és selectek */
+body.dark input,
+body.dark select,
+body.dark textarea,
+body.dark .searchbar {
+    background: #191c21;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+body.dark input::placeholder,
+body.dark textarea::placeholder {
+    color: #858b96;
+    opacity: 1;
+}
+
+body.dark .searchbar {
+    background: var(--surface);
+}
+
+body.dark .searchbar input {
+    background: transparent;
+    color: var(--text);
+}
+
+body.dark .form-group input,
+body.dark .form-group select,
+body.dark .form-card input {
+    background: #191c21;
+    color: var(--text);
+    border-color: #424854;
+}
+
+body.dark input:focus,
+body.dark select:focus,
+body.dark textarea:focus,
+body.dark .form-group input:focus,
+body.dark .form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(240, 128, 69, .17);
+}
+
+body.dark input[type="checkbox"] {
+    accent-color: var(--primary);
+}
+
+/* Receptkategória-szűrők */
+body.dark .filter {
+    background: var(--surface);
+    color: #d5d7dc;
+    border-color: var(--border);
+}
+
+body.dark .filter:hover {
+    background: var(--surface2);
+    border-color: #626b79;
+}
+
+body.dark .filter.active {
+    background: var(--primary);
+    color: #17191d;
+    border-color: var(--primary);
+}
+
+/* Készlet és táblázatok */
+body.dark .data-table {
+    color: var(--text);
+}
+
+body.dark .data-table th,
+body.dark .data-table td {
+    border-bottom-color: var(--border);
+}
+
+body.dark .data-table th {
+    color: #b4b8c1;
+}
+
+body.dark .data-table tbody tr:hover {
+    background: rgba(255, 255, 255, .035);
+}
+
+body.dark .badge {
+    background: #383d47;
+    color: #e2e4e9;
+}
+
+body.dark .badge.ok {
+    background: rgba(112, 189, 134, .16);
+    color: #8cdaa1;
+}
+
+body.dark .badge.low {
+    background: rgba(240, 189, 88, .16);
+    color: #f3ca79;
+}
+
+body.dark .badge.no {
+    background: rgba(240, 120, 120, .16);
+    color: #ff9999;
+}
+
+body.dark .ok {
+    color: #83d69a;
+}
+
+body.dark .missing {
+    color: #ff8989;
+}
+
+/* Bevásárlólista */
+body.dark .shop-item {
+    background: var(--surface2);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+body.dark .shop-item.done {
+    opacity: .48;
+}
+
+body.dark .shop-item .remove {
+    color: #ff8585;
+}
+
+body.dark .shop-item .remove:hover {
+    color: #ffaaaa;
+}
+
+/* Recept részletei */
+body.dark .detail-photo {
+    background: linear-gradient(135deg, #3a3030, #514039);
+}
+
+body.dark .ingredient {
+    background: var(--surface2);
+    color: var(--text);
+}
+
+body.dark .step {
+    color: var(--text);
+}
+
+body.dark .step:before {
+    background: var(--primary);
+    color: #17191d;
+}
+
+/* Elválasztók és üres állapotok */
+body.dark hr {
+    border-color: var(--border) !important;
+}
+
+body.dark .empty {
+    color: var(--muted);
+}
+
+/* Toast értesítés */
+body.dark .toast {
+    background: #f08045;
+    color: #17191d;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+    font-weight: 700;
+}
+
+/* Lábléc */
+body.dark footer {
+    background: #111317;
+    color: #e8e8eb;
+    border-top: 1px solid #30343c;
+}
+
+body.dark footer .muted {
+    color: #a7aab2;
+}
+
+body.dark .footer-links {
+    color: #b8bbc3;
+}
+
+body.dark .footer-links a:hover {
+    color: #ffad80;
+}
+
+body.dark .footer-bottom {
+    border-top-color: #343943;
+    color: #9298a3;
+}
+
+/* Billentyűzetes fókusz és akadálymentesség */
+body.dark button:focus-visible,
+body.dark a:focus-visible,
+body.dark input:focus-visible,
+body.dark select:focus-visible {
+    outline: 2px solid var(--primary2);
+    outline-offset: 3px;
+}
+
+/* Mobilnézet */
+@media (max-width: 900px) {
+    body.dark .nav.open {
+        background: #22252b;
+    }
+}
+
+@media (max-width: 600px) {
+    body.dark .hero {
+        background:
+            radial-gradient(circle at 90% 5%, rgba(240, 128, 69, .13) 0, transparent 38%),
+            #1d2026;
     }
 }
